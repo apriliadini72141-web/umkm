@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kebun Mandiri - Solusi Budidaya Hortikultura Mandiri</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #198754;
+            --secondary-color: #ffc107;
+            --dark-color: #212529;
+            --light-bg: #f8f9fa;
+        }
+
+        /* Memaksa footer berada di paling bawah */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+        }
+
+        main {
+            flex: 1 0 auto;
+        }
+
+        /* Navigasi */
+        .navbar {
+            transition: all 0.3s ease;
+        }
+        .nav-link {
+            position: relative;
+            cursor: pointer;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #fff;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Animasi Halaman */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+        .page-section.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Visual & Ornamen */
+        .lingkaran-visual {
+            padding: 3.5rem;
+            background-color: white;
+            border-radius: 50%;
+            display: inline-block;
+            border: 6px solid var(--primary-color);
+            box-shadow: 0 1rem 3rem rgba(25, 135, 84, 0.15);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        .lingkaran-visual::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border: 2px dashed rgba(25, 135, 84, 0.4);
+            border-radius: 50%;
+            animation: spin 20s linear infinite;
+        }
+        .lingkaran-visual:hover {
+            transform: scale(1.08) rotate(5deg);
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+        .emoji-besar {
+            font-size: 5.5rem;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        /* Kartu & Fitur */
+        .hover-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .hover-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 1rem 2rem rgba(0,0,0,0.08) !important;
+            border-color: rgba(25, 135, 84, 0.2);
+        }
+
+        /* Filter Tab */
+        .btn-filter {
+            border-radius: 30px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HEADER / NAVIGATION -->
+    <nav class="navbar navbar-expand-md navbar-dark bg-success sticky-top shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" onclick="showPage('beranda')">
+                <span style="font-size: 1.4rem;">🌱</span> <span>KebunMandiri</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active fw-bold" id="nav-beranda" onclick="showPage('beranda')">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" id="nav-tentang" onclick="showPage('tentang')">Tentang Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" id="nav-fasilitas" onclick="showPage('fasilitas')">Tips & Katalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link fw-bold" id="nav-kontak" onclick="showPage('kontak')">Order Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. KONTEN UTAMA -->
+    <main>
+        
+        <!-- ================= HALAMAN: BERANDA ================= -->
+        <div id="page-beranda" class="page-section active-page">
+            <!-- Banner Sambutan -->
+            <section class="py-5" style="background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 100%);">
+                <div class="container py-4">
+                    <div class="row align-items-center g-5">
+                        <!-- Kolom Kiri: Teks Sambutan (col-md-7) -->
+                        <div class="col-md-7 text-center text-md-start">
+                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-3 fw-bold">🌾 UMKM HORTIKULTURA</span>
+                            <h1 class="display-4 text-success fw-bold lh-sm mb-3">Selamat Datang di Kebun Mandiri</h1>
+                            <p class="lead text-secondary mb-4 fs-5">
+                                Solusi terbaik untuk budidaya tanaman tomat dan cabai unggul secara mandiri langsung di halaman atau pekarangan rumah Anda.
+                            </p>
+                            <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-3">
+                                <a onclick="showPage('fasilitas')" class="btn btn-success btn-lg px-4 shadow-sm fw-bold">
+                                    <i class="fa-solid fa-leaf me-2"></i> Lihat Produk & Tips
+                                </a>
+                                <a onclick="showPage('tentang')" class="btn btn-outline-success btn-lg px-4 fw-semibold">
+                                    Pelajari Profil Kami
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Visual Kebun (col-md-5) -->
+                        <div class="col-md-5 text-center">
+                            <div class="lingkaran-visual">
+                                <span class="emoji-besar">🍅🌶️</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Mengapa Berkebun Mandiri -->
+            <section class="py-5 bg-white border-top border-light">
+                <div class="container">
+                    <div class="text-center max-w-xl mx-auto mb-5">
+                        <h2 class="fw-bold text-dark">Mengapa Harus Berkebun Mandiri?</h2>
+                        <div class="mx-auto bg-warning mt-2" style="height: 4px; width: 80px;"></div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 bg-light h-100 text-center d-flex flex-column align-items-center border border-light hover-card shadow-sm">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center mb-3 shadow" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fa-solid fa-heart-pulse"></i>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Lebih Sehat & Organik</h3>
+                                <p class="small text-muted mb-0">Konsumsi tomat dan cabai segar bebas dari pestisida kimia berbahaya langsung dari kebun sendiri.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 bg-light h-100 text-center d-flex flex-column align-items-center border border-light hover-card shadow-sm">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center mb-3 shadow" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Hemat Anggaran Dapur</h3>
+                                <p class="small text-muted mb-0">Tekan pengeluaran belanja harian dengan memetik cabai dan tomat segar kapan saja Anda butuhkan.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-4 rounded-4 bg-light h-100 text-center d-flex flex-column align-items-center border border-light hover-card shadow-sm">
+                                <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center mb-3 shadow" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                                    <i class="fa-solid fa-face-smile"></i>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">Aktivitas Rekreatif</h3>
+                                <p class="small text-muted mb-0">Mengurangi stres aktivitas harian dengan menyalurkan hobi berkebun yang menyenangkan bagi keluarga.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="py-5 bg-success text-white text-center position-relative overflow-hidden">
+                <div class="container py-3">
+                    <h2 class="fw-bold mb-3">Siap Mulai Menanam Hari Ini?</h2>
+                    <p class="mb-4 opacity-90 max-w-md mx-auto">Dapatkan paket starter kit berkebun komplit dengan harga spesial khusus bulan ini.</p>
+                    <button onclick="showPage('kontak')" class="btn btn-warning btn-lg px-5 fw-bold shadow">
+                        <i class="fa-solid fa-cart-shopping me-2"></i>Pesan Sekarang
+                    </button>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= HALAMAN: TENTANG KAMI ================= -->
+        <div id="page-tentang" class="page-section">
+            <!-- Profil Perusahaan -->
+            <section class="py-5" style="background: linear-gradient(180deg, #f1f8e9 0%, #ffffff 100%);">
+                <div class="container py-4">
+                    <div class="row align-items-center g-5">
+                        <div class="col-lg-6">
+                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-3 fw-bold">🌱 MENGENAL KAMI</span>
+                            <h2 class="display-5 text-success fw-bold mb-3">Dedikasi Untuk Kebun Hijau Anda</h2>
+                            <p class="text-secondary mb-3">
+                                <strong>Kebun Mandiri</strong> adalah UMKM hortikultura yang berfokus mendukung gerakan kemandirian pangan keluarga melalui budidaya tanaman tomat dan cabai rumahan.
+                            </p>
+                            <p class="text-secondary mb-4">
+                                Berawal dari hobi rumahan pada tahun 2023, kami kini bertumbuh menjadi penyedia benih unggul tersertifikasi, pupuk booster organik, serta media tanam praktis siap pakai untuk masyarakat perkotaan (*urban farming*).
+                            </p>
+                            
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="p-3 border-start border-4 border-success bg-white rounded-end shadow-sm">
+                                        <h4 class="fw-bold text-success mb-1">5.000+</h4>
+                                        <p class="small text-muted mb-0">Petani Mandiri Terbantu</p>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-3 border-start border-4 border-warning bg-white rounded-end shadow-sm">
+                                        <h4 class="fw-bold text-warning mb-1">100%</h4>
+                                        <p class="small text-muted mb-0">Organik & Alami</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center">
+                            <div class="p-4 bg-white rounded-4 shadow-lg border border-light position-relative">
+                                <div class="ratio ratio-4x3 rounded-3 overflow-hidden bg-success bg-opacity-10 d-flex align-items-center justify-content-center">
+                                    <i class="fa-solid fa-hands-holding-circle text-success" style="font-size: 8rem;"></i>
+                                </div>
+                                <h5 class="fw-bold text-dark mt-3 mb-1">Budidaya Hortikultura Praktis</h5>
+                                <p class="text-muted small mb-0">Halaman hijau, dapur terpenuhi, hidup makin sehat!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visi & Misi -->
+            <section class="py-5 bg-white">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 bg-light h-100 border border-success border-opacity-10 shadow-sm">
+                                <div class="text-success fs-3 mb-3"><i class="fa-solid fa-eye"></i></div>
+                                <h3 class="fw-bold text-dark mb-3">Visi Kami</h3>
+                                <p class="text-muted">Menjadi mitra terpercaya bagi setiap keluarga Indonesia dalam mewujudkan ketahanan pangan mandiri yang sehat, asri, dan produktif langsung dari pekarangan rumah.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-4 rounded-4 bg-light h-100 border border-success border-opacity-10 shadow-sm">
+                                <div class="text-success fs-3 mb-3"><i class="fa-solid fa-bullseye"></i></div>
+                                <h3 class="fw-bold text-dark mb-3">Misi Kami</h3>
+                                <ul class="text-muted ps-3">
+                                    <li class="mb-2">Menyediakan benih hortikultura tomat & cabai berkualitas tinggi yang mudah dirawat oleh pemula.</li>
+                                    <li class="mb-2">Mengedukasi masyarakat mengenai teknik urban farming melalui media yang mudah dipahami.</li>
+                                    <li class="mb-2">Mengembangkan pupuk booster organik ramah lingkungan guna hasil panen yang aman dikonsumsi harian.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= HALAMAN: TIPS & KATALOG ================= -->
+        <div id="page-fasilitas" class="page-section">
+            <!-- Header Halaman -->
+            <section class="py-5 text-center bg-white border-bottom">
+                <div class="container">
+                    <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-2 fw-bold">🛒 PRODUK & EDUKASI</span>
+                    <h2 class="fw-bold text-dark">Katalog Produk & Tips Berkebun</h2>
+                    <p class="text-muted max-w-md mx-auto">Temukan bibit unggul pilihan serta panduan praktis perawatan tanaman harian Anda.</p>
+                </div>
+            </section>
+
+            <!-- Katalog Filterable -->
+            <section class="py-5">
+                <div class="container">
+                    <!-- Filter Kategori -->
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                        <button class="btn btn-success btn-filter active shadow-sm" onclick="filterKategori('semua', this)">Semua</button>
+                        <button class="btn btn-outline-success btn-filter" onclick="filterKategori('benih', this)">Benih Pilihan</button>
+                        <button class="btn btn-outline-success btn-filter" onclick="filterKategori('pupuk', this)">Pupuk Organik</button>
+                        <button class="btn btn-outline-success btn-filter" onclick="filterKategori('alat', this)">Media & Alat</button>
+                    </div>
+
+                    <!-- Grid Produk -->
+                    <div class="row g-4" id="grid-produk">
+                        <!-- Produk 1 -->
+                        <div class="col-md-4 produk-item" data-kategori="benih">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                                <div class="p-4 bg-success bg-opacity-10 text-center" style="font-size: 4rem;">🍅</div>
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-10 px-2.5 py-1">Benih</span>
+                                        <span class="fw-bold text-success">Rp 15.000</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark">Bibit Tomat Cherry Unggul</h5>
+                                    <p class="card-text text-muted small flex-grow-1">Isi 25 benih pilihan dengan daya berkecambah hingga 95%. Sangat manis dan cocok untuk pot kecil.</p>
+                                    <button onclick="pesanProduk('Bibit Tomat Cherry Unggul', 15000)" class="btn btn-outline-success w-100 fw-bold mt-3">
+                                        <i class="fa-solid fa-cart-plus me-2"></i>Pilih Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produk 2 -->
+                        <div class="col-md-4 produk-item" data-kategori="benih">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                                <div class="p-4 bg-danger bg-opacity-10 text-center" style="font-size: 4rem;">
+                                    <img src="" alt=""></div>
+                                
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-danger-subtle text-danger border border-danger border-opacity-10 px-2.5 py-1">Benih</span>
+                                        <span class="fw-bold text-success">Rp 12.000</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark">Bibit Cabai Rawit Dewata</h5>
+                                    <p class="card-text text-muted small flex-grow-1">Isi 30 benih unggul tahan terhadap layu bakteri dan virus kuning. Sangat lebat dan pedas ekstra.</p>
+                                    <button onclick="pesanProduk('Bibit Cabai Rawit Dewata', 12000)" class="btn btn-outline-success w-100 fw-bold mt-3">
+                                        <i class="fa-solid fa-cart-plus me-2"></i>Pilih Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produk 3 -->
+                        <div class="col-md-4 produk-item" data-kategori="pupuk">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                                <div class="p-4 bg-warning bg-opacity-10 text-center" style="font-size: 4rem;">📦</div>
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-warning-subtle text-warning border border-warning border-opacity-10 px-2.5 py-1">Pupuk</span>
+                                        <span class="fw-bold text-success">Rp 25.000</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark">Pupuk Booster Buah Organik</h5>
+                                    <p class="card-text text-muted small flex-grow-1">Kemasan 500 gram. Formulasi khusus untuk merangsang keluarnya bunga dan melekatkan buah tomat/cabai.</p>
+                                    <button onclick="pesanProduk('Pupuk Booster Buah Organik', 25000)" class="btn btn-outline-success w-100 fw-bold mt-3">
+                                        <i class="fa-solid fa-cart-plus me-2"></i>Pilih Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produk 4 -->
+                        <div class="col-md-4 produk-item" data-kategori="alat">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                                <div class="p-4 bg-info bg-opacity-10 text-center" style="font-size: 4rem;">🪴</div>
+                                <img src="" alt="">
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-info-subtle text-info border border-info border-opacity-10 px-2.5 py-1">Media</span>
+                                        <span class="fw-bold text-success">Rp 35.000</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark">Starter Kit Polybag Praktis</h5>
+                                    <p class="card-text text-muted small flex-grow-1">Paket lengkap isi 10 polybag tebal, media tanam kaya sekam bakar, dan sekop genggam mini.</p>
+                                    <button onclick="pesanProduk('Starter Kit Polybag Praktis', 35000)" class="btn btn-outline-success w-100 fw-bold mt-3">
+                                        <i class="fa-solid fa-cart-plus me-2"></i>Pilih Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Produk 5 -->
+                        <div class="col-md-4 produk-item" data-kategori="pupuk">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden hover-card">
+                                <div class="p-4 bg-success bg-opacity-10 text-center" style="font-size: 4rem;">🧪</div>
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="badge bg-success-subtle text-success border border-success border-opacity-10 px-2.5 py-1">Pupuk</span>
+                                        <span class="fw-bold text-success">Rp 18.000</span>
+                                    </div>
+                                    <h5 class="card-title fw-bold text-dark">Cairan Anti Hama Nabati</h5>
+                                    <p class="card-text text-muted small flex-grow-1">Kemasan spray 250ml. Mengusir ulat, kutu kebul, dan tungau daun berbahan aktif alami tanpa kimia sintetik.</p>
+                                    <button onclick="pesanProduk('Cairan Anti Hama Nabati', 18000)" class="btn btn-outline-success w-100 fw-bold mt-3">
+                                        <i class="fa-solid fa-cart-plus me-2"></i>Pilih Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Edukasi Tips Interaktif -->
+            <section class="py-5 bg-white border-top">
+                <div class="container">
+                    <div class="text-center mb-5">
+                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2 rounded-pill mb-2 fw-bold">📖 PANDUAN PRAKTIS</span>
+                        <h2 class="fw-bold text-dark">Tips Sukses Menanam di Rumah</h2>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-8">
+                            <div class="accordion" id="tipsAccordion">
+                                <!-- Tips 1 -->
+                                <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button fw-bold text-success bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tips1">
+                                            1. Cara Penyemaian Benih Cabai dan Tomat yang Benar
+                                        </button>
+                                    </h2>
+                                    <div id="tips1" class="accordion-collapse collapse show" data-bs-parent="#tipsAccordion">
+                                        <div class="accordion-body text-muted">
+                                            Rendam benih dalam air hangat kuku selama 2-4 jam sebelum semai untuk memecah dormansi. Gunakan wadah kecil berisi campuran tanah halus dan kompos (1:1). Letakkan di area teduh dan basahi secara berkala menggunakan semprotan halus (*spray*). Benih umumnya berkecambah dalam 4-7 hari.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tips 2 -->
+                                <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed fw-bold text-success bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tips2">
+                                            2. Kebutuhan Sinar Matahari Harian
+                                        </button>
+                                    </h2>
+                                    <div id="tips2" class="accordion-collapse collapse" data-bs-parent="#tipsAccordion">
+                                        <div class="accordion-body text-muted">
+                                            Tanaman hortikultura seperti tomat dan cabai sangat mencintai matahari langsung. Pastikan tanaman Anda mendapatkan paparan sinar matahari minimal 6-8 jam sehari agar batangnya kokoh, tumbuh maksimal, dan terhindar dari penyakit jamur akibat kelembapan berlebih.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tips 3 -->
+                                <div class="accordion-item border-0 mb-3 shadow-sm rounded-4 overflow-hidden">
+                                    <h2 class="accordion-header">
+                                        <button class="accordion-button collapsed fw-bold text-success bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#tips3">
+                                            3. Teknik Penyiraman Selama Musim Kemarau & Penghujan
+                                        </button>
+                                    </h2>
+                                    <div id="tips3" class="accordion-collapse collapse" data-bs-parent="#tipsAccordion">
+                                        <div class="accordion-body text-muted">
+                                            Siram secukupnya 2 kali sehari pada pagi (sebelum pukul 09.00) dan sore hari (sesudah pukul 16.00). Hindari menyiram daun di malam hari untuk mencegah jamur. Di musim hujan, pastikan lubang drainase pot/polybag tidak tersumbat agar akar tanaman tidak membusuk.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ================= HALAMAN: ORDER / KONTAK ================= -->
+        <div id="page-kontak" class="page-section">
+            <section class="py-5" style="background: linear-gradient(180deg, #e8f5e9 0%, #ffffff 100%);">
+                <div class="container py-4">
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6">
+                            <div class="card shadow border-0 p-4 p-md-5 rounded-4">
+                                <h3 class="fw-bold text-success text-center mb-1">Formulir Pemesanan</h3>
+                                <p class="text-muted text-center small mb-4">Silakan lengkapi pesanan Anda di bawah ini. Tombol kirim akan mengarahkan pesan detail transaksi Anda secara rapi menuju WhatsApp Admin.</p>
+                                
+                                <form id="orderForm" onsubmit="prosesOrder(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold text-dark">Nama Penerima</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-user"></i></span>
+                                            <input type="text" id="orderNama" class="form-control" placeholder="Nama Lengkap Anda" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold text-dark">Nomor Telepon/WA</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-phone"></i></span>
+                                            <input type="tel" id="orderWa" class="form-control" placeholder="Contoh: 081234567xxx" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold text-dark">Pilih Produk</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-seedling"></i></span>
+                                            <select class="form-select" id="orderProduk" onchange="hitungTotal()" required>
+                                                <option value="">-- Pilih Produk Terbaik --</option>
+                                                <option value="Bibit Tomat Cherry Unggul|15000">Bibit Tomat Cherry Unggul (Rp 15.000)</option>
+                                                <option value="Bibit Cabai Rawit Dewata|12000">Bibit Cabai Rawit Dewata (Rp 12.000)</option>
+                                                <option value="Pupuk Booster Buah Organik|25000">Pupuk Booster Buah Organik (Rp 25.000)</option>
+                                                <option value="Starter Kit Polybag Praktis|35000">Starter Kit Polybag Praktis (Rp 35.000)</option>
+                                                <option value="Cairan Anti Hama Nabati|18000">Cairan Anti Hama Nabati (Rp 18.000)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row g-3 mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold text-dark">Jumlah Pesanan</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-calculator"></i></span>
+                                                <input type="number" id="orderJumlah" class="form-control" value="1" min="1" onchange="hitungTotal()" oninput="hitungTotal()" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold text-dark">Total Pembayaran</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-success bg-opacity-10 text-success fw-bold">Rp</span>
+                                                <input type="text" id="orderTotal" class="form-control bg-light fw-bold text-success" value="0" readonly>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label class="form-label fw-semibold text-dark">Alamat Pengiriman Lengkap</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light text-muted"><i class="fa-solid fa-map-location-dot"></i></span>
+                                            <textarea id="orderAlamat" class="form-control" rows="3" placeholder="Tulis jalan, nomor rumah, RT/RW, kelurahan, kecamatan, kota, dan provinsi secara mendetail" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success w-100 fw-bold py-2.5 shadow-sm text-uppercase">
+                                        <i class="fa-brands fa-whatsapp me-2 fs-5"></i>Kirim Detail Pesanan via WA
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="bg-dark text-muted py-4 border-top border-secondary border-opacity-20 text-center text-sm">
+        <div class="container">
+            <span class="text-white fw-bold">🌱 Kebun Mandiri</span> - &copy; 2026 Project UAS Mandiri. All Rights Reserved.
+         
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle dengan Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Vanilla Javascript Routing & Logika Aplikasi -->
+    <script>
+        // Fungsi Router/Sistem SPA sederhana
+        function showPage(pageId) {
+            // Sembunyikan semua elemen section
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.remove('active-page');
+            });
+
+            // Tampilkan halaman target
+            const activeSection = document.getElementById('page-' + pageId);
+            if (activeSection) {
+                activeSection.classList.add('active-page');
+            }
+
+            // Atur status link active pada navbar
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+
+            const activeLink = document.getElementById('nav-' + pageId);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+
+            // Tutup menu toggle navbar bootstrap otomatis setelah klik (bagus untuk mobile view)
+            const navbarCollapse = document.getElementById('navbarNav');
+            if (navbarCollapse.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+                bsCollapse.hide();
+            }
+
+            // Gulir otomatis kembali ke posisi paling atas layar
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Filter Katalog Produk
+        function filterKategori(kategori, buttonElement) {
+            // Atur status aktif pada tombol filter
+            const filterButtons = document.querySelectorAll('.btn-filter');
+            filterButtons.forEach(btn => {
+                btn.classList.remove('btn-success', 'active', 'shadow-sm');
+                btn.classList.add('btn-outline-success');
+            });
+
+            buttonElement.classList.remove('btn-outline-success');
+            buttonElement.classList.add('btn-success', 'active', 'shadow-sm');
+
+            // Proses pemfilteran item produk
+            const produkItems = document.querySelectorAll('.produk-item');
+            produkItems.forEach(item => {
+                const itemKategori = item.getAttribute('data-kategori');
+                if (kategori === 'semua' || itemKategori === kategori) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Fungsi Memilih Produk dari Katalog dan Langsung Mengarahkan ke Form Pembayaran
+        function pesanProduk(namaProduk, harga) {
+            const selectProduk = document.getElementById('orderProduk');
+            
+            // Mencari opsi dropdown yang memiliki nilai/nama produk yang sesuai
+            for (let i = 0; i < selectProduk.options.length; i++) {
+                const option = selectProduk.options[i];
+                if (option.value.startsWith(namaProduk)) {
+                    selectProduk.selectedIndex = i;
+                    break;
+                }
+            }
+
+            // Atur jumlah beli default kembali ke 1
+            document.getElementById('orderJumlah').value = 1;
+
+            // Hitung ulang total harga
+            hitungTotal();
+
+            // Pindahkan halaman ke form Order secara mulus
+            showPage('kontak');
+        }
+
+        // Fungsi Menghitung Total Harga di Form Order secara Dinamis
+        function hitungTotal() {
+            const selectProduk = document.getElementById('orderProduk').value;
+            const jumlah = parseInt(document.getElementById('orderJumlah').value) || 0;
+            const outputTotal = document.getElementById('orderTotal');
+
+            if (!selectProduk) {
+                outputTotal.value = "0";
+                return;
+            }
+
+            // Memisahkan nama produk dengan harga dari value dropdown (Format: "Nama|Harga")
+            const parts = selectProduk.split('|');
+            const harga = parseInt(parts[1]) || 0;
+
+            const total = harga * jumlah;
+
+            // Format angka menjadi mata uang Rupiah lokal Indonesia
+            outputTotal.value = total.toLocaleString('id-ID');
+        }
+
+        // Fungsi Memproses Kirim Data Pesanan Langsung Terintegrasi ke WhatsApp
+        function prosesOrder(event) {
+            event.preventDefault(); // Mencegah reload halaman bawaan form
+
+            const nama = document.getElementById('orderNama').value.trim();
+            const wa = document.getElementById('orderWa').value.trim();
+            const produkSelected = document.getElementById('orderProduk').value;
+            const jumlah = document.getElementById('orderJumlah').value;
+            const total = document.getElementById('orderTotal').value;
+            const alamat = document.getElementById('orderAlamat').value.trim();
+
+            if (!produkSelected) {
+                alert("Harap pilih produk terlebih dahulu!");
+                return;
+            }
+
+            const namaProduk = produkSelected.split('|')[0];
+
+            // Nomor HP Admin Whatsapp Kebun Mandiri (Ubah angka ini ke nomor Anda jika diperlukan)
+            const nomorAdmin = "6281234567890"; 
+
+            // Merancang isi pesan yang rapi dengan template spasi URL-encode (%0A = baris baru)
+            const teksPesan = `Halo Kebun Mandiri! Saya ingin melakukan pemesanan benih/produk:%0A%0A` +
+                              `📝 *Data Pemesan*:%0A` +
+                              `• Nama: ${nama}%0A` +
+                              `• No. WA: ${wa}%0A%0A` +
+                              `🛒 *Detail Pesanan*:%0A` +
+                              `• Produk: ${namaProduk}%0A` +
+                              `• Jumlah: ${jumlah} Pcs%0A` +
+                              `• Total Bayar: Rp ${total}%0A%0A` +
+                              `📍 *Alamat Kirim*:%0A` +
+                              `${alamat}%0A%0A` +
+                              `Mohon diproses informasi nomor rekening pembayarannya ya admin. Terima kasih!`;
+
+            // Membuat URL dan membuka tab baru mengarah langsung ke WhatsApp API resmi
+            const URLWhatsApp = `https://api.whatsapp.com/send?phone=${085874086926}&text=${teksPesan}`;
+            
+            window.open(URLWhatsApp, '_blank');
+        }
+
+        // Inisialisasi awal kalkulator saat halaman pertama kali termuat
+        window.onload = function() {
+            hitungTotal();
+        }
+    </script>
+</body>
+</html>
